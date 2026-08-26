@@ -1,0 +1,51 @@
+[project]
+name = "fastapi-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "javadag", email = "j.aghebati93@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "celery[redis]>=5.5",
+    "fastapi>=0.141.1",
+    "langchain>=1.0",
+    "langchain-core>=1.6.0",
+    "langchain-openai>=1.6.0",
+    "langfuse>=3.0",
+    "langgraph>=1.2.11",
+    "openai>=3.3.1",
+    "pgvector>=0.5.0",
+    "psycopg[binary]>=3.3.4",
+    "pydantic-settings>=2.15.0",
+    "pypdf>=6.16.2",
+    "python-dotenv>=1.2.3",
+    "redis>=5.0",
+    "sqlmodel>=0.0.39",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
+
+
+[dependency-groups]
+dev = [
+    "deepeval>=4.2.0",
+    "httpx>=0.28.1",
+    "pytest>=9.1.1",
+    "pytest-timeout>=2.4.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "llm_eval: tests that call a live LLM through DeepEval (run with -m llm_eval, skip with -m 'not llm_eval')",
+]
+timeout = 300
+
